@@ -51,6 +51,11 @@ const { src, poster, label } = Astro.props;
         const hls = new Hls();
         hls.loadSource(src);
         hls.attachMedia(video);
+        // Wait for the stream before playing; calling play() earlier is ignored.
+        hls.once(Hls.Events.MANIFEST_PARSED, () => {
+          if (!reduced) video.play().catch(() => {});
+        });
+        return;
       }
       if (!reduced) video.play().catch(() => {});
     };

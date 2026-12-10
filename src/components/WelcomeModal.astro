@@ -1,0 +1,57 @@
+---
+// "A personal welcome from Al Pickett" popup that opens on page load, like the live site.
+import { BOOKING } from '../site';
+---
+
+<dialog
+  id="welcome"
+  aria-labelledby="welcome-title"
+  class="m-auto max-h-[92vh] w-[min(92vw,880px)] max-w-none overflow-visible bg-transparent p-0 text-left backdrop:bg-black/70"
+>
+  <div class="relative max-h-[92vh] overflow-y-auto border border-white/10 bg-[#121212] shadow-2xl sm:overflow-visible">
+    <button
+      type="button"
+      data-close
+      aria-label="Close"
+      class="absolute top-2 right-2 z-10 sm:-top-3 sm:-right-3 flex size-8 items-center justify-center rounded-full border-2 border-white bg-black text-lg leading-none text-white hover:bg-gold hover:text-black"
+    >&times;</button>
+
+    <div class="grid items-center gap-6 p-6 sm:grid-cols-[2fr_3fr] sm:gap-8 sm:p-10">
+      <img
+        src="/images/al-welcome.webp"
+        alt="Al Pickett"
+        width="900"
+        height="1200"
+        class="mx-auto aspect-[3/4] w-full max-w-[150px] object-cover sm:max-w-none"
+      />
+      <div>
+        <p class="eyebrow text-[11px] text-stone">A personal welcome from Al Pickett</p>
+        <h2 id="welcome-title" class="mt-2 font-serif text-3xl leading-tight text-cream sm:text-5xl">
+          Welcome to The Blackprint.
+        </h2>
+        <div class="mt-5 space-y-4 text-[15px] leading-relaxed text-stone-2">
+          <p>Whether you're new to the markets or looking to sharpen your skills, you're in the right place.</p>
+          <p>
+            I created The Blackprint to be the guidance I wish I had when I started—helping you gain clarity, build
+            consistency, identify blind spots, and avoid costly mistakes.
+          </p>
+          <p>Whether I'm your first guide or your last, let's have a conversation about your future.</p>
+        </div>
+        <a
+          href={BOOKING}
+          target="_blank"
+          rel="noopener"
+          class="mt-7 inline-block bg-gold px-8 py-3.5 text-sm font-bold tracking-[3px] text-black uppercase hover:bg-gold-dark"
+        >Talk with Al</a>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.getElementById('welcome') as HTMLDialogElement;
+  dialog.querySelector('[data-close]')?.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+  // Opens on page load, as on the live site.
+  dialog.showModal();
+</script>

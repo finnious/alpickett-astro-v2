@@ -1,0 +1,36 @@
+---
+// Same AWeber web form as the live site (form 646625316, list awlist3489119).
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+---
+
+<form
+  method="post"
+  action="https://www.aweber.com/scripts/addlead.pl"
+  accept-charset="UTF-8"
+  class="w-full max-w-[385px] rounded-md bg-white px-4 pt-8 pb-6 text-left font-[Helvetica,Arial,sans-serif] text-[13px] text-[#333]"
+>
+  <input type="hidden" name="meta_web_form_id" value="646625316" />
+  <input type="hidden" name="meta_split_id" value="" />
+  <input type="hidden" name="listname" value="awlist3489119" />
+  <input type="hidden" name="redirect" value="https://www.aweber.com/thankyou-coi.htm?m=text" />
+  <input type="hidden" name="meta_message" value="1" />
+  <input type="hidden" name="meta_required" value="name,email" />
+  <input type="hidden" name="meta_tooltip" value="" />
+
+  <label for={`${id}-name`} class="mb-1 block font-bold">Name:</label>
+  <input id={`${id}-name`} type="text" name="name" required autocomplete="name"
+    class="mb-4 block w-full border border-[#ccc] bg-[#eef1f3] px-2 py-1.5" />
+
+  <label for={`${id}-email`} class="mb-1 block font-bold">Email:</label>
+  <input id={`${id}-email`} type="email" name="email" required autocomplete="email"
+    class="mb-4 block w-full border border-[#ccc] bg-[#eef1f3] px-2 py-1.5" />
+
+  <button type="submit" class="block w-full rounded bg-[#333] py-2 text-[15px] font-bold text-white hover:bg-black">Submit</button>
+
+  <p class="mt-4 text-center text-[11px]">
+    <a href="https://www.aweber.com" target="_blank" rel="noopener" class="text-[#777] underline">Powered by AWeber Email Marketing</a>
+  </p>
+</form>

@@ -1,0 +1,11 @@
+{
+  // Cloudflare Workers static-assets deploy. `npm run deploy` builds and ships ./dist.
+  // (Cloudflare Pages also works: build command `npm run build`, output dir `dist`.)
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "alpickett-astro-v2",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

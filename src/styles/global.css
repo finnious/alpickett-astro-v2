@@ -1,0 +1,39 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/playfair-display/wght.css";
+@import "@fontsource-variable/playfair-display/wght-italic.css";
+
+/* Colors and type taken from the live alpickett.com (Dec 2026 design) */
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display Variable", ui-serif, Georgia, serif;
+
+  --color-gold: #d4a017;
+  --color-gold-dark: #b8890f;
+  --color-ink-0: #050505;
+  --color-ink-1: #0a0a0a;
+  --color-ink-2: #101112;
+  --color-cream: #f5efe6;
+  --color-cream-2: #e8e3da;
+  --color-stone: #d8d4cb;
+  --color-stone-2: #c8c5bd;
+  --color-ash: #b9b6ad;
+  --color-tan: #b6a58d;
+  --color-mute: #a6a6a6;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; background: var(--color-ink-2); }
+  body { font-family: var(--font-sans); color: var(--color-stone-2); -webkit-font-smoothing: antialiased; }
+  :focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; }
+}
+
+@utility eyebrow {
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

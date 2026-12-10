@@ -1,0 +1,334 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionBar from '../components/SectionBar.astro';
+import SectionCta from '../components/SectionCta.astro';
+import AweberForm from '../components/AweberForm.astro';
+import AutoplayVideo from '../components/AutoplayVideo.astro';
+import WelcomeModal from '../components/WelcomeModal.astro';
+import { BOOKING, TANK_VIDEO } from '../site';
+
+const nav = [
+  { label: 'Philosophy', href: '#philosophy' },
+  { label: 'The Experience', href: '#experience' },
+  { label: 'Community', href: '#community' },
+  { label: 'About Al', href: '#about' },
+];
+
+const why = [
+  { label: 'A clear framework', icon: 'stack' },
+  { label: 'Real skill development', icon: 'chart' },
+  { label: 'A community built for growth', icon: 'users' },
+];
+
+const experience = [
+  { n: '01', title: 'Direct connection', body: 'Unlimited one-on-ones with Al and access to the entire Blackprint Community.' },
+  { n: '02', title: 'Emotional discipline', body: 'Learn to harmonize hope, fear, greed and regret while developing patience to make more deliberate decisions.' },
+  { n: '03', title: 'Repeatable process', body: 'Learn time-tested principles and processes that allow repeatable execution for long-term success.' },
+  { n: '04', title: 'Capital protection', body: 'Learn how to professionally protect capital while systematically growing your accounts over time.' },
+];
+
+const method = [
+  { n: '01', title: 'Psychology', body: 'Learn to harmonize hope, fear, greed and regret while developing patience to make more deliberate decisions.' },
+  { n: '02', title: 'Methodology', body: 'Learn time-tested principles and processes that allow repeatable execution for long-term success.' },
+  { n: '03', title: 'Risk management', body: 'Learn how to professionally protect capital while systematically growing your accounts over time.' },
+];
+
+const quotes = [
+  {
+    name: 'Terry Smith',
+    text: "Being a part of The Blackprint for the past 2 years has truly been an invaluable investment. The mentorship not only exemplifies unwavering dedication and the sharing of knowledge, but also grants me unrestricted access to a passionate and well-informed leader. What sets this mentor apart is their commitment to continuous learning and sharing newfound insights and wisdom. The mentorship program leaves no stone unturned, providing all the necessary tools for success. Beyond technical analysis, the program delves into the crucial psychological framework required for achievement. As a Blackprint member, I've developed the confidence of a trading expert, armed with enduring wisdom. This experience imparts knowledge that will continue to enrich my life journey. I consider myself extremely fortunate to be a part of this exceptional program.",
+  },
+  {
+    name: 'C. Jones',
+    text: 'Becoming a member of The Blackprint has been life changing. The coaching is structured to cater to both beginners and intermediate traders who are looking to enhance their skills and knowledge of the markets. Al covers a wide range of topics, including market analysis, price action, risk management, trading psychology, and more. Having the opportunity to learn from Al has equipped me to excel on the charts and in my personal/professional life. The training is extremely comprehensive, and the Blackprint community is very supportive. I look forward to the weekly and daily chart analysis. They have helped guide the way I approach the charts and have helped me build confidence. The Blackprint is perfect for anyone, novice or experienced.',
+  },
+  {
+    name: 'B. Murph',
+    text: '"I\'m elated to recount my unparalleled experience with "The Blackprint" coaching. Far from being just another trading course, it\'s an immersive daily coaching regimen that distinguishes itself with its comprehensive content and pragmatic methodology. Al\'s mentorship is a standout feature, offering insights and guidance that are invaluable. The value of investing in The Blackprint is immeasurable, and the prospective returns from the insights acquired underscore the program\'s unparalleled worth. Simply put, The Blackprint is a transformative game changer in the trading world."',
+  },
+];
+
+const wrap = 'mx-auto max-w-[1560px] px-6 md:px-12';
+---
+
+<Base footerButtons>
+  <WelcomeModal />
+
+  <!-- Hero -->
+  <header class="relative overflow-hidden bg-ink-0">
+    <div
+      class="absolute inset-y-0 right-0 w-full bg-cover bg-center md:w-[80%]"
+      style="background-image:url('/images/hero-montage.jpg')"
+      aria-hidden="true"
+    >
+    </div>
+    <div class="absolute inset-0 bg-gradient-to-r from-ink-0 via-ink-0/85 to-ink-0/10 md:via-ink-0/40" aria-hidden="true"></div>
+
+    <div class="relative border-b border-gold/70">
+      <div class:list={[wrap, 'flex flex-wrap items-center justify-between gap-4 py-5']}>
+        <a href="/" aria-label="The Blackprint home">
+          <img src="/images/blackprint-logo.png" alt="The Blackprint" width="1086" height="421" class="h-16 w-auto md:h-[72px]" />
+        </a>
+        <nav aria-label="Main">
+          <ul class="flex flex-wrap items-center gap-x-1 eyebrow text-stone">
+            {
+              nav.map((n, i) => (
+                <li class="flex items-center gap-1">
+                  {i > 0 && <span class="text-gold">/</span>}
+                  <a href={n.href} class="hover:text-gold">{n.label}</a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </div>
+    </div>
+
+    <div class:list={[wrap, 'relative pt-24 pb-28 md:pt-28 md:pb-36']}>
+      <p class="eyebrow text-gold">Discipline / Structure / Execution</p>
+      <h1 class="mt-4 font-serif leading-none">
+        <span class="block text-[40px] font-medium text-cream">THE</span>
+        <span class="mt-2 block text-[46px] font-bold text-gold sm:text-[80px] md:text-[100px]">BLACKPRINT</span>
+      </h1>
+      <div class="mt-8 h-px w-16 bg-white/30"></div>
+      <p class="mt-6 max-w-[40rem] text-[17px] leading-relaxed text-stone-2">
+        A proven framework for trading, performance, and personal elevation — built on discipline, market understanding,
+        and a higher standard of execution.
+      </p>
+      <a
+        href={BOOKING}
+        target="_blank"
+        rel="noopener"
+        class="mt-7 inline-block rounded-sm border border-white/20 bg-gold px-8 py-3.5 text-xl font-bold text-black transition-colors hover:bg-gold-dark"
+      >Talk to Al →</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- The why -->
+    <section id="philosophy" class="relative scroll-mt-4 overflow-hidden bg-ink-1 bg-cover bg-center" style="background-image:url('/images/why-background.webp')">
+      <div class="absolute inset-0 bg-ink-1/55" aria-hidden="true"></div>
+      <div class:list={[wrap, 'relative grid items-center gap-10 py-20 md:grid-cols-2 md:py-28']}>
+        <img src="/images/wall-street-bull.png" alt="Wall Street bronze bull" width="1000" height="1000" loading="lazy" class="mx-auto w-full max-w-[620px]" />
+        <div>
+          <p class="eyebrow inline-block border-b border-ash/60 pb-2 text-[11px] text-ash">The why</p>
+          <h2 class="mt-6 font-serif text-[40px] leading-tight text-cream md:text-[56px]">More Than Trading</h2>
+          <div class="mt-3 space-y-8 text-[17px] leading-relaxed text-stone-2">
+            <p>
+              The Blackprint isn't just about the markets — it's a blueprint for how to think, plan, and execute in every area
+              of life.
+            </p>
+            <p>
+              It's for individuals who are serious about developing skill, discipline, and the clarity to create real, lasting
+              freedom.
+            </p>
+          </div>
+          <ul class="mt-10 grid grid-cols-3 divide-x divide-white/25">
+            {
+              why.map((w) => (
+                <li class="flex flex-col items-center gap-3 px-3 text-center">
+                  <svg viewBox="0 0 24 24" class="size-6 text-white" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    {w.icon === 'stack' && (
+                      <>
+                        <path d="M12 4 4 8l8 4 8-4-8-4Z" fill="currentColor" />
+                        <path d="m4 12 8 4 8-4" />
+                        <path d="m4 16 8 4 8-4" />
+                      </>
+                    )}
+                    {w.icon === 'chart' && (
+                      <>
+                        <path d="M4 19h16" />
+                        <path d="m4 15 4-6 4 2 4-5 4 4" />
+                      </>
+                    )}
+                    {w.icon === 'users' && (
+                      <>
+                        <circle cx="12" cy="13" r="2" />
+                        <path d="M10 21v-1a2 2 0 0 1 2-2h0a2 2 0 0 1 2 2v1" />
+                        <circle cx="7" cy="6" r="2" />
+                        <path d="M3 13v-1a2 2 0 0 1 2-2h2" />
+                        <circle cx="17" cy="6" r="2" />
+                        <path d="M21 13v-1a2 2 0 0 0-2-2h-2" />
+                      </>
+                    )}
+                  </svg>
+                  <span class="eyebrow text-[11px] text-stone">{w.label}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Al -->
+    <section id="about" class="scroll-mt-4 bg-ink-2 py-20">
+      <div class={wrap}>
+        <SectionBar />
+        <p class="eyebrow mt-6 text-[11px] text-gold">The person behind the framework</p>
+        <h2 class="mt-2 font-serif text-[40px] leading-tight text-cream md:text-[56px]">
+          Who is <span class="text-gold">Al Pickett</span>?
+        </h2>
+        <div class="mt-4 h-0.5 w-36 bg-gold"></div>
+
+        <div class="mt-16 grid gap-12 md:grid-cols-2 md:gap-16">
+          <div>
+            <img
+              src="/images/al-teaching.jpg"
+              alt="Al Pickett teaching a Blackprint session"
+              width="862"
+              height="1280"
+              loading="lazy"
+              class="mx-auto w-full max-w-[400px] border-2 border-gold object-cover"
+            />
+            <p class="mt-14 text-6xl font-bold text-gold md:text-[72px]">20+</p>
+            <p class="eyebrow mt-4 font-bold text-white">Years in the markets</p>
+          </div>
+          <div class="space-y-5 self-center text-[17px] leading-relaxed text-mute md:pt-40">
+            <p>A Memphis, Tennessee native, Al Pickett took an unconventional path into the financial markets.</p>
+            <p>
+              After buying and successfully growing a mortgage business, he also served as an entrepreneur in residence, board
+              director, and advisor to other businesses.
+            </p>
+            <p>
+              He later made the bold decision to transition from business and pursue trading full-time. That was over 20 years
+              ago, and he never looked back.
+            </p>
+            <p>
+              But the journey was far from easy. Without a mentor, a roadmap, or the abundance of educational resources
+              available today, Al learned the markets through firsthand experience, costly mistakes, and years of disciplined
+              refinement.
+            </p>
+            <p class="pt-6">
+              Two decades later, that experience is the foundation of The Blackprint—an approach to market education built on
+              the lessons he had to learn the hard way.
+            </p>
+          </div>
+        </div>
+
+        <SectionCta variant="button" />
+      </div>
+    </section>
+
+    <!-- The experience -->
+    <section id="experience" class="scroll-mt-4 bg-ink-0 py-20">
+      <div class={wrap}>
+        <SectionBar label="The Experience" />
+        <p class="mt-20 text-[36px] leading-none font-normal tracking-[3px] text-tan uppercase md:text-[60px]">
+          Inside the Blackprint
+        </p>
+        <h2 class="mt-6 font-serif text-[30px] leading-tight text-cream-2">
+          Learn with intention.<br />
+          <em>Grow with people who get it.</em>
+        </h2>
+        <p class="mt-2 text-[17px] text-mute">
+          Markets can be isolating. Community creates room for perspective, accountability, and better questions.
+        </p>
+        <div class="mt-16 h-px bg-gold/25"></div>
+
+        <div class="mt-16 grid gap-10 lg:grid-cols-[2fr_1fr] lg:items-center">
+          <div class="grid gap-4 sm:grid-cols-2">
+            {
+              experience.map((e) => (
+                <article class="border border-gold/60 bg-ink-2 p-6">
+                  <p class="text-4xl font-bold text-gold">{e.n}</p>
+                  <h3 class="mt-1 text-lg font-bold text-white uppercase">{e.title}</h3>
+                  <p class="mt-2 text-[17px] leading-snug text-white">{e.body}</p>
+                </article>
+              ))
+            }
+          </div>
+          <div class="mx-auto grid w-full max-w-[310px] gap-1.5 rounded-md border border-gold/40 p-1.5">
+            <img src="/images/community-dinner.jpg" alt="Blackprint community members at a group dinner" width="1536" height="2048" loading="lazy" class="aspect-[4/3] w-full rounded-sm object-cover" />
+            <img src="/images/community-group.jpg" alt="Blackprint community members gathered together" width="640" height="480" loading="lazy" class="aspect-[4/3] w-full rounded-sm object-cover" />
+            <img src="/images/community-class.jpg" alt="Al with a group of students" width="4032" height="3024" loading="lazy" class="aspect-[4/3] w-full rounded-sm object-cover" />
+          </div>
+        </div>
+
+        <SectionCta />
+      </div>
+    </section>
+
+    <!-- The method -->
+    <section class="bg-ink-2 py-20">
+      <div class={wrap}>
+        <SectionBar label="The Method" />
+        <p class="mt-16 font-serif text-[40px] leading-tight tracking-[3px] text-white md:text-[72px]">
+          THE <span class="text-gold">BLACKPRINT</span> APPROACH
+        </p>
+        <h2 class="mt-2 font-serif text-[36px] leading-tight text-cream-2 md:text-[56px]">
+          The way you trade<br />
+          <em>starts with how you think.</em>
+        </h2>
+        <div class="mt-2 h-0.5 w-36 bg-gold"></div>
+
+        <div class="mt-16 grid border border-gold/60 md:grid-cols-3">
+          {
+            method.map((m, i) => (
+              <article class:list={['p-6 md:p-8', i > 0 && 'border-t border-gold/60 md:border-t-0 md:border-l']}>
+                <p class="font-serif text-5xl tracking-[3px] text-gold [font-variant-numeric:oldstyle-nums]">{m.n}</p>
+                <h3 class="eyebrow mt-6 text-lg font-bold text-cream-2">{m.title}</h3>
+                <p class="mt-5 text-base leading-snug text-[#ededed]">{m.body}</p>
+              </article>
+            ))
+          }
+        </div>
+
+        <SectionCta />
+      </div>
+    </section>
+
+    <!-- Community voices -->
+    <section id="community" class="scroll-mt-4 bg-ink-2 py-20">
+      <div class={wrap}>
+        <SectionBar label="Community Voices" />
+        <div class="mt-16 text-center">
+          <p class="text-[26px] tracking-[3px] text-white uppercase md:text-[40px]">
+            The <span class="text-gold">experiences</span> that matter
+          </p>
+          <h2 class="mt-2 font-serif text-[40px] leading-tight text-cream-2 md:text-[56px]">
+            What the community<br />
+            <em>has to say.</em>
+          </h2>
+          <p class="eyebrow mt-2 text-[11px] text-gold">Real stories, told by real members.</p>
+        </div>
+
+        <div class="mx-auto mt-6 grid max-w-[1460px] border border-gold/60 md:grid-cols-2">
+          <figure class="flex flex-col items-center justify-center p-8">
+            <div class="w-full max-w-[340px]">
+              <AutoplayVideo src={TANK_VIDEO} poster="/images/tank-johnson-poster.jpg" label="Thomas Tank Johnson on The Blackprint" />
+            </div>
+            <figcaption class="mt-3 text-center">
+              <p class="font-bold text-white">Thomas "Tank" Johnson</p>
+              <p class="text-gold">Former NFL Defensive Tackle</p>
+            </figcaption>
+          </figure>
+          {
+            quotes.map((q, i) => (
+              <figure class:list={[
+                'flex flex-col items-center justify-center px-6 py-12 text-center md:px-10',
+                i === 0 && 'border-t border-gold/60 md:border-t-0 md:border-l',
+                i === 1 && 'border-t border-gold/60',
+                i === 2 && 'border-t border-gold/60 md:border-l',
+              ]}>
+                <span class="self-start font-serif text-[56px] leading-none text-gold" aria-hidden="true">“</span>
+                <blockquote class="mt-6 text-base leading-relaxed text-mute">{q.text}</blockquote>
+                <figcaption class="eyebrow mt-6 text-[11px] text-gold">- {q.name}</figcaption>
+              </figure>
+            ))
+          }
+        </div>
+
+        <SectionCta />
+      </div>
+    </section>
+
+    <!-- Get insights -->
+    <section id="get-insights" class="scroll-mt-4 bg-ink-2 pt-16 pb-10">
+      <h2 class="text-center font-serif text-[40px] text-cream-2 md:text-[56px]">Get Insights</h2>
+      <div class="mt-2 flex justify-center px-4">
+        <AweberForm id="insights" />
+      </div>
+    </section>
+  </main>
+</Base>

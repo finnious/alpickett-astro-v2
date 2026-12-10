@@ -1,0 +1,25 @@
+{
+  "name": "alpickett-astro-v2",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "fetch-assets": "node scripts/fetch-assets.mjs",
+    "dev": "node scripts/fetch-assets.mjs && astro dev",
+    "build": "node scripts/fetch-assets.mjs && astro build",
+    "preview": "astro preview",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource-variable/playfair-display": "^5.3.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.0",
+    "hls.js": "^1.7.5",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "wrangler": "^4.173.0"
+  }
+}

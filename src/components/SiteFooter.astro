@@ -1,0 +1,51 @@
+---
+import { BOOKING } from '../site';
+
+interface Props {
+  buttons?: boolean;
+}
+const { buttons = false } = Astro.props;
+
+const socials = [
+  { href: 'https://www.instagram.com/mralpickett/', icon: 'icon-instagram.svg', label: 'Instagram' },
+  { href: 'https://www.linkedin.com/in/al-pickett-837b7a5b/', icon: 'icon-linkedin.svg', label: 'LinkedIn' },
+  { href: 'https://www.youtube.com/@mralpickett', icon: 'icon-youtube.svg', label: 'YouTube' },
+  { href: 'https://www.facebook.com/theblackprintnr/', icon: 'icon-facebook.svg', label: 'Facebook' },
+  { href: 'https://twitter.com/mralpickett', icon: 'icon-x.svg', label: 'X' },
+];
+const outline =
+  'inline-block border border-white/70 px-8 py-4 text-sm font-medium tracking-[3px] text-white uppercase transition-colors hover:border-gold hover:text-gold';
+---
+
+<footer class="bg-ink-2 px-4 pt-6 pb-10">
+  {
+    buttons && (
+      <div class="mx-auto flex max-w-5xl flex-wrap justify-center gap-x-[22rem] gap-y-6 pt-4">
+        <a href={BOOKING} target="_blank" rel="noopener" class={outline}>Talk with Al ↗</a>
+        <a href="#get-insights" class={outline}>Get Insights</a>
+      </div>
+    )
+  }
+
+  <div class="mx-auto mt-10 grid max-w-[1560px] items-end gap-6 text-[13px] text-mute md:grid-cols-3">
+    <div>
+      <p>©2026 - Al Pickett - All Rights Reserved</p>
+      <ul class="mt-6 flex gap-4 md:ml-[17%]">
+        {
+          socials.map((s) => (
+            <li>
+              <a href={s.href} target="_blank" rel="noopener" aria-label={s.label}>
+                <img src={`/images/${s.icon}`} alt="" width="22" height="22" class="size-[22px]" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <div></div>
+    <p class="md:text-right">
+      <a href="/privacy-policy" class="text-tan hover:text-gold">Privacy Policy</a> |
+      <a href="/terms-and-conditions" class="text-tan hover:text-gold">Terms &amp; Conditions</a>
+    </p>
+  </div>
+</footer>

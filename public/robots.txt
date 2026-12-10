@@ -1,0 +1,3 @@
+# Demo build: block all crawlers. Replace at launch.
+User-agent: *
+Disallow: /

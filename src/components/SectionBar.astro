@@ -1,0 +1,13 @@
+---
+// The thin label row that opens each section: "THE BLACKPRINT" on the left,
+// the section name in gold on the right, with a hairline under it.
+interface Props {
+  label?: string;
+}
+const { label } = Astro.props;
+---
+
+<div class="flex items-center justify-between border-b border-white/10 pb-6">
+  <p class="eyebrow text-[11px] text-ash">The Blackprint</p>
+  {label && <p class="eyebrow text-[11px] text-gold">{label}</p>}
+</div>

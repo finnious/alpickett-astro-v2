@@ -53,6 +53,14 @@ const { src, poster, label } = Astro.props;
         hls.once(Hls.Events.MANIFEST_PARSED, () => {
           if (!reduced) video.play().catch(() => {});
         });
+        // The HighLevel video host only serves pages on alpickett.com. Anywhere else
+        // (e.g. a *.workers.dev preview) the stream is refused, so fall back to the poster.
+        hls.on(Hls.Events.ERROR, (_e, data) => {
+          if (!data.fatal) return;
+          hls.destroy();
+          video.removeAttribute('controls');
+          btn.hidden = true;
+        });
         return;
       }
       if (!video.canPlayType('application/vnd.apple.mpegurl')) return;

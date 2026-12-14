@@ -1,6 +1,6 @@
 ---
 // Muted autoplay testimonial with an "Enable sound" button, like the live site.
-// Streams HLS from the current HighLevel video host.
+// Plays a self-hosted MP4 from public/images/.
 interface Props {
   src: string;
   poster: string;
@@ -12,7 +12,7 @@ const { src, poster, label } = Astro.props;
 <div class="autoplay-video relative w-full overflow-hidden bg-black">
   <video
     class="block aspect-[9/16] w-full object-cover"
-    data-src={src}
+    src={src}
     poster={poster}
     muted
     playsinline
@@ -36,49 +36,19 @@ const { src, poster, label } = Astro.props;
   for (const wrap of document.querySelectorAll<HTMLElement>('.autoplay-video')) {
     const video = wrap.querySelector('video')!;
     const btn = wrap.querySelector<HTMLButtonElement>('.sound')!;
-    const src = video.dataset.src!;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    let started = false;
-    const start = async () => {
-      if (started) return;
-      started = true;
-      // Prefer hls.js: some Chrome versions claim native HLS support ("maybe") but then fail to play.
-      const { default: Hls } = await import('hls.js/light');
-      if (Hls.isSupported()) {
-        const hls = new Hls();
-        hls.loadSource(src);
-        hls.attachMedia(video);
-        // Wait for the stream before playing; calling play() earlier is ignored.
-        hls.once(Hls.Events.MANIFEST_PARSED, () => {
-          if (!reduced) video.play().catch(() => {});
-        });
-        // The HighLevel video host only serves pages on alpickett.com. Anywhere else
-        // (e.g. a *.workers.dev preview) the stream is refused, so fall back to the poster.
-        hls.on(Hls.Events.ERROR, (_e, data) => {
-          if (!data.fatal) return;
-          hls.destroy();
-          video.removeAttribute('controls');
-          btn.hidden = true;
-        });
-        return;
-      }
-      if (!video.canPlayType('application/vnd.apple.mpegurl')) return;
-      video.src = src; // Safari / iOS without Media Source support play HLS natively
-      if (!reduced) video.play().catch(() => {});
-    };
+    // Start playing (muted) when the video scrolls into view, so nothing downloads before then.
+    if (!reduced) {
+      new IntersectionObserver((entries, obs) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          video.play().catch(() => {});
+          obs.disconnect();
+        }
+      }, { threshold: 0.4 }).observe(video);
+    }
 
-    // Begin streaming when the video scrolls into view (or on first play).
-    new IntersectionObserver((entries, obs) => {
-      if (entries.some((e) => e.isIntersecting)) {
-        start();
-        obs.disconnect();
-      }
-    }, { rootMargin: '200px' }).observe(video);
-    video.addEventListener('play', start, { once: true });
-
-    btn.addEventListener('click', async () => {
-      await start();
+    btn.addEventListener('click', () => {
       video.muted = false;
       video.play().catch(() => {});
       btn.hidden = true;

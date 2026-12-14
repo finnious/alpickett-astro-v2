@@ -43,7 +43,7 @@ Run `npm run fetch-assets` once and commit `public/images/` so the site no longe
 | Get Insights form | Posts to the same AWeber list (`awlist3489119`, form `646625316`) — `src/components/AweberForm.astro` |
 | Talk to Al / Talk with Al | `https://alpickett.youcanbook.me/` — set once in `src/site.ts` |
 | Welcome popup | Opens on page load, like the live site — `src/components/WelcomeModal.astro` |
-| Tank Johnson video | Muted autoplay with "Enable sound", streamed from HighLevel (HLS) — `TANK_VIDEO` in `src/site.ts`. **HighLevel only serves this stream to pages on alpickett.com**, so on the workers.dev preview it shows the still image. Host the original file (Cloudflare Stream or an MP4) to make it independent. |
+| Tank Johnson video | Self-hosted MP4 (`public/images/tank-johnson-testimonial.mp4`, H.264, 720×1280, 10.7 MB), muted autoplay when scrolled into view with "Enable sound" — `src/components/AutoplayVideo.astro` |
 
 ## Demo mode (noindex)
 

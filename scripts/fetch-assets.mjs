@@ -24,7 +24,6 @@ const ASSETS = {
   'community-group.jpg': FILES + '650b2315e039899a3ddc8894/blackprint-group-photo-1.jpg',
   'community-class.jpg': FILES + '650b2315e03989d892dc8895/al-p-loves-the-kids.jpg',
   'al-welcome.webp': FILES + '6b16fb3a69515241452e7661/651377626bd8d3e9b23b3723.webp',
-  'tank-johnson-poster.jpg': FILES + '65111d4617179d39ae0bd1de/thomas-thumb-1.jpg',
   'icon-instagram.svg': ICONS + 'instagram-square.svg',
   'icon-linkedin.svg': ICONS + 'linkedin-square.svg',
   'icon-youtube.svg': ICONS + 'youtube-square.svg',

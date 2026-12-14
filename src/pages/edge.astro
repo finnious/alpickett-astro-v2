@@ -1,0 +1,166 @@
+---
+// /edge — sales page for the book "The Blackprint: You Are The Edge"
+// (Eric Mathews & Al Pickett). Copied from alpickett.com/edge.
+import '@fontsource/pt-serif/400.css';
+import '@fontsource/pt-serif/700.css';
+import '@fontsource-variable/montserrat';
+import '@fontsource/lato/400.css';
+import Base from '../layouts/Base.astro';
+
+// PayPal "Buy Now" hosted button used by every purchase button on the live page.
+const PAYPAL_BUTTON_ID = 'MJYWER8S6VE9Q';
+const PAYPAL_URL = `https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=${PAYPAL_BUTTON_ID}`;
+
+const points = [
+  'Uncover transformative frameworks and prompts designed to elevate your perspective on markets and life!',
+  'Dive deep into self-analysis, the key to excelling in any field, rather than just skimming the surface with technical or fundamental analysis.',
+  "Diagnose your trading challenges and discover a wealth of opportunities to launch yourself into the realm of top performers by the book's end!",
+];
+
+const inside = [
+  'Inside the book, you will find frameworks and prompts to get you to think about all markets & life from a larger and more in-depth perspective.',
+  'This is not a book about technical or fundamental analysis, but more about self-analysis, which turns out to be the most important aspect of excellence in any field.',
+  'At the end of the book, you will be able to diagnose where your challenges with trading are coming from as well as the abundance of opportunities to improve and catapult yourself into the coveted area of top performers.',
+  'If you are truly ready to transform your life and trading you’re in the right place at the right time.',
+];
+---
+
+<Base
+  title="You Are The Edge"
+  description="The Blackprint: You Are The Edge, by Eric Mathews & Al Pickett. Frameworks and prompts to transform yourself, your trading, and your life."
+  siteFooter={false}
+  ogImage="/images/edge-book-mockup.png"
+>
+  <main class="edge font-[Montserrat_Variable,Montserrat,sans-serif] text-black">
+    <!-- Hero -->
+    <section class="bg-[#d4af37]">
+      <div class="mx-auto grid max-w-6xl items-center gap-10 px-6 py-14 md:grid-cols-2 md:py-20">
+        <img
+          src="/images/edge-book-mockup.png"
+          alt="The Blackprint: You Are The Edge, by Eric Mathews and Al Pickett"
+          width="1080"
+          height="1080"
+          class="mx-auto w-full max-w-[420px]"
+        />
+        <div>
+          <h1 class="font-['PT_Serif',serif] text-[32px] leading-tight md:text-[40px]">
+            The Blackprint:<br />You Are The Edge
+          </h1>
+          <h2 class="mt-8 font-['PT_Serif',serif] text-2xl leading-snug md:text-[30px]">
+            Transform Yourself To Transform Your Trading And Life
+          </h2>
+          <ul class="mt-8 space-y-1 text-lg leading-snug md:text-xl">
+            {
+              points.map((p) => (
+                <li class="flex gap-3">
+                  <span aria-hidden="true">✓</span>
+                  <span>{p}</span>
+                </li>
+              ))
+            }
+          </ul>
+          <div class="mt-10 text-center font-['Lato',sans-serif] text-lg md:text-xl">
+            <p>Ready for a life and trading transformation?</p>
+            <p>You've landed in the perfect spot at the perfect time!</p>
+            <a
+              href={PAYPAL_URL}
+              target="_blank"
+              rel="noopener"
+              class="mt-6 inline-block rounded-[25px] bg-[#2b2b2b] px-5 py-4 text-white shadow-lg transition-colors hover:bg-black"
+            >
+              <span class="block font-bold">Transform Your Trading</span>
+              <span class="block text-[15px]">To Transform Your Life</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why we wrote it -->
+    <section class="bg-white px-6 py-14 text-center">
+      <h2 class="text-2xl md:text-[30px]">Why we wrote <strong>YOU ARE THE EDGE .</strong></h2>
+      <blockquote class="mx-auto mt-8 max-w-[34rem] text-lg leading-snug font-medium md:text-[22px]">
+        <p>
+          "There are two things I would do differently if I were starting my investing journey all over. One would be to hire
+          someone who had a proven track record to teach me what he/she knew. That may sound self-serving as an actual coach now
+          but it’s my truth. Secondly, I would view this journey from the lens of continuous personal development. Not just one
+          part of my person but all, mind, body, and soul."
+        </p>
+        <footer class="mt-1">Al Pickett, Author</footer>
+      </blockquote>
+    </section>
+
+    <!-- Inside the book -->
+    <section class="bg-[#d4af37] px-6 py-14">
+      <div class="mx-auto max-w-4xl space-y-3 text-center text-lg leading-snug font-medium md:text-[21px]">
+        {inside.map((p) => <p>{p}</p>)}
+      </div>
+
+      <img
+        src="/images/edge-al-and-eric.jpg"
+        alt="Al Pickett and Eric Mathews"
+        width="1200"
+        height="1600"
+        loading="lazy"
+        class="mx-auto mt-6 w-full max-w-[908px]"
+      />
+
+      <img
+        src="/images/edge-book-graphic.png"
+        alt="The Blackprint: You Are The Edge, by Eric Mathews and Al Pickett"
+        width="1080"
+        height="1350"
+        loading="lazy"
+        class="mx-auto mt-4 w-full max-w-[908px]"
+      />
+
+      <div class="mt-6 text-center">
+        <a
+          href={PAYPAL_URL}
+          target="_blank"
+          rel="noopener"
+          class="inline-block rounded-[10px] bg-black px-5 py-3 font-bold text-white transition-colors hover:bg-[#2b2b2b]"
+        >CLICK HERE TO TRANSFORM</a>
+      </div>
+
+      <div class="mx-auto mt-10 grid max-w-[908px] items-center gap-8 md:grid-cols-2">
+        <img
+          src="/images/edge-al-and-eric-library.jpg"
+          alt="Al Pickett and Eric Mathews in a library"
+          width="1200"
+          height="800"
+          loading="lazy"
+          class="w-full max-w-[430px]"
+        />
+        <p class="text-center text-base leading-snug md:text-[17px]">
+          We know it’s a commitment but you must invest at the level of your future self. Additionally, a 30-minute session
+          with Eric or myself is part of the deal.
+        </p>
+      </div>
+    </section>
+
+    <!-- PayPal Buy Now -->
+    <section class="bg-white px-6 py-8">
+      <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top" class="mx-auto max-w-[908px]">
+        <input type="hidden" name="cmd" value="_s-xclick" />
+        <input type="hidden" name="hosted_button_id" value={PAYPAL_BUTTON_ID} />
+        <input type="hidden" name="currency_code" value="USD" />
+        <input
+          type="image"
+          src="https://www.paypalobjects.com/en_US/i/btn/btn_buynowCC_LG.gif"
+          name="submit"
+          alt="Buy Now with PayPal"
+          title="PayPal - The safer, easier way to pay online!"
+        />
+      </form>
+    </section>
+  </main>
+
+  <footer class="bg-black px-6 py-10 text-center font-[Montserrat_Variable,Montserrat,sans-serif] text-white">
+    <p class="text-sm font-bold">©2023 - Al Pickett - All Rights Reserved</p>
+    <p class="mt-6">
+      <a href="/privacy-policy" class="hover:underline">Privacy Policy</a> |
+      <a href="/terms-and-conditions" class="hover:underline">Terms &amp; Conditions</a>
+    </p>
+  </footer>
+</Base>

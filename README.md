@@ -29,6 +29,7 @@ Cloudflare (dashboard): Workers & Pages → Create → Continue with GitHub → 
 | `/` | `src/pages/index.astro` |
 | `/privacy-policy` | `src/pages/privacy-policy.astro` |
 | `/terms-and-conditions` | `src/pages/terms-and-conditions.astro` |
+| `/edge` | `src/pages/edge.astro` — *You Are The Edge* book sales page (gold 2023 design, kept as-is). All buy buttons use PayPal hosted button `MJYWER8S6VE9Q` (set once at the top of the file). |
 
 ## Images
 

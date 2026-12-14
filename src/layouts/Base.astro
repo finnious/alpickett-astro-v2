@@ -6,12 +6,17 @@ interface Props {
   title?: string;
   description?: string;
   footerButtons?: boolean;
+  /** Set false for pages that bring their own footer (e.g. /edge) */
+  siteFooter?: boolean;
+  ogImage?: string;
 }
 
 const {
   title = 'Al Pickett | The Blackprint',
   description = 'The Blackprint: a proven framework for trading, performance, and personal elevation, built on discipline, market understanding, and a higher standard of execution.',
   footerButtons = false,
+  siteFooter = true,
+  ogImage = '/images/hero-montage.jpg',
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -31,11 +36,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL('/images/hero-montage.jpg', Astro.site)} />
+    <meta property="og:image" content={new URL(ogImage, Astro.site)} />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body class="bg-ink-2">
     <slot />
-    <SiteFooter buttons={footerButtons} />
+    {siteFooter && <SiteFooter buttons={footerButtons} />}
   </body>
 </html>

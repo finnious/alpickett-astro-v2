@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'public', 'images');
 const FILES = 'https://files.leadconnectorhq.com/file/';
+const MEDIA = 'https://assets.cdn.filesafe.space/r6ReKIajxW477kPCuRM8/media/';
 const ICONS = 'https://stcdn.leadconnectorhq.com/funnel/icons/square/';
 const MAX_WIDTH = 1800;
 
@@ -24,6 +25,11 @@ const ASSETS = {
   'community-group.jpg': FILES + '650b2315e039899a3ddc8894/blackprint-group-photo-1.jpg',
   'community-class.jpg': FILES + '650b2315e03989d892dc8895/al-p-loves-the-kids.jpg',
   'al-welcome.webp': FILES + '6b16fb3a69515241452e7661/651377626bd8d3e9b23b3723.webp',
+  // /edge page (You Are The Edge book)
+  'edge-book-mockup.png': MEDIA + '651181a217179d88c40c6eb7.png',
+  'edge-al-and-eric.jpg': MEDIA + '6512676c33ded455fea0b54f.jpeg',
+  'edge-book-graphic.png': MEDIA + '65114b9e33ded4ed71986ef3.png',
+  'edge-al-and-eric-library.jpg': MEDIA + '651267c517179d7de4150a0f.jpeg',
   'icon-instagram.svg': ICONS + 'instagram-square.svg',
   'icon-linkedin.svg': ICONS + 'linkedin-square.svg',
   'icon-youtube.svg': ICONS + 'youtube-square.svg',
